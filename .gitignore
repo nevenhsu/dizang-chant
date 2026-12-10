@@ -1,0 +1,8 @@
+# audio sources, intermediates and outputs (large; kept locally)
+work/
+# python environments and third-party checkouts
+.venv/
+.venv-svc/
+ext/
+__pycache__/
+.DS_Store

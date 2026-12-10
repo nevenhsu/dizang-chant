@@ -1,0 +1,24 @@
+diff --git a/inference.py b/inference.py
+index 84d673b..8d0845a 100644
+--- a/inference.py
++++ b/inference.py
+@@ -28,7 +28,7 @@ from hf_utils import load_custom_model_from_hf
+ # device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+ if torch.cuda.is_available():
+     device = torch.device("cuda")
+-elif torch.backends.mps.is_available():
++elif False and torch.backends.mps.is_available():
+     device = torch.device("mps")
+ else:
+     device = torch.device("cpu")
+@@ -326,8 +326,8 @@ def main(args):
+         F0_ori = f0_fn(ori_waves_16k[0], thred=0.03)
+         F0_alt = f0_fn(converted_waves_16k[0], thred=0.03)
+ 
+-        F0_ori = torch.from_numpy(F0_ori).to(device)[None]
+-        F0_alt = torch.from_numpy(F0_alt).to(device)[None]
++        F0_ori = torch.from_numpy(F0_ori).float().to(device)[None]
++        F0_alt = torch.from_numpy(F0_alt).float().to(device)[None]
+ 
+         voiced_F0_ori = F0_ori[F0_ori > 1]
+         voiced_F0_alt = F0_alt[F0_alt > 1]
