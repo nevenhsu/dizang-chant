@@ -63,6 +63,21 @@ For an on-screen "recitation N" counter, use the timestamps in [docs/video/](doc
 
 `scripts/timestamps.py` generates them from the mix timeline. They use the same grid that `verify.py` checks against the audio.
 
+## Video
+
+The audio is turned into a YouTube video: 5 views of the same temple hall, each a very quiet seamless loop with only small motion (incense smoke, candle flames, dust in the light, leaves outside the window). Scenes change at the chime, the recitation number sits in the lower left, and the first frame is the cover.
+
+```
+AI stills (one temple hall; each image uses the previous one as reference)
+  → check fingers, smoke and light rays; fix mistakes with inpainting
+  → cover: a still + calligraphy title, also used as the video's first frame
+  → generate 15 s clips (same first and last frame) → measure hidden camera zoom; regenerate if any
+  → upscale to 1080p → freeze the statue, restore the halo → add very faint air, drifting mist and dust
+  → composite: opening slowly brightens → 5 scenes → ending dims (statue stays brighter) + counter + audio
+```
+
+Pipeline, aesthetics, rules, pitfalls and a YouTube description template: [docs/VIDEO.md](docs/VIDEO.md) (Traditional Chinese).
+
 ## What was fixed
 
 After version 1, the creator listened section by section on headphones and raised the problems below. For each one, we first measured the source, then made 2–3 options for the creator to choose from.
