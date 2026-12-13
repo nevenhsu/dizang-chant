@@ -12,6 +12,7 @@ The repo demonstrates the whole method with **1,000 recitations of the name of K
 
 ## Listen
 
+- **YouTube video**: [Ksitigarbha 1,000 recitations](https://youtu.be/-NcyLIXVIXI) (20 min 47 s, with an on-screen counter)
 - **Finished audio (version 2)**: [Ksitigarbha 1,000 recitations (MP3, 20 min 47 s, ~50 MB)](https://github.com/nevenhsu/dizang-chant/releases/download/v2/dizang-chant-1000-v2.mp3)
 - **Before and after optimization** (same passages):
 

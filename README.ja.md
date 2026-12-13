@@ -12,6 +12,7 @@ AI で、長く聴いても疲れない、質の高い称名の共修音源を�
 
 ## 試聴
 
+- **YouTube 動画**：[地蔵菩薩 1,000 回](https://youtu.be/-NcyLIXVIXI)（20 分 47 秒、左下に回数を表示）
 - **完成音源（第 2 版）**：[地蔵菩薩 1,000 回（MP3、20 分 47 秒、約 50 MB）](https://github.com/nevenhsu/dizang-chant/releases/download/v2/dizang-chant-1000-v2.mp3)
 - **調整の前後の比較**（同じ箇所）：
 
