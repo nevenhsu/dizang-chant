@@ -26,7 +26,8 @@ CHANGES = [256.8, 496.8, 736.8, 976.8]   # 畫面 2～5 的引磬（docs/video/e
 END_AT = 1216.8         # 第 1,000 聲結束、最後頌缽：從這裡開始慢慢變暗
 DIM_S = 18.0            # 變暗的秒數（平滑曲線），畫面 5 繼續循環，不停格
 DIM_TO = 0.35           # 變暗後的亮度與飽和度比例
-FADE_OUT = 10.0         # 最後淡出到黑的秒數
+FADE_OUT = 10.0         # 最後淡出的秒數
+END_FLOOR = 0.3         # 最後一格剩原本亮度的比例（0＝全黑；1＝不再淡出，停在變暗後的畫面）
 STATUE_DIM = 0.8        # 結尾變暗時佛像（柔和橢圓範圍）只暗到這個比例，比周圍亮一些
 STATUE_C, STATUE_R = (1228, 520), (150, 210)   # 畫面 5 佛像的中心與範圍（px，高斯橢圓的 sigma）
 RAMP_SAT0 = 0.35        # up/開頭.mp4 裡最暗時的飽和度（video_ramp.py 做的，已燒進去）
@@ -45,7 +46,8 @@ def dur(f):
 
 
 def loop_src(k):
-    return {2: f"{UP}/循環2c-靜像.mp4", 3: f"{UP}/循環3-修背景.mp4"}.get(k, f"{UP}/循環{k}.mp4")
+    # 「-順」＝video_dejudder.py 去掉 Seedance 每 4 格停 1 格的卡頓
+    return {2: f"{UP}/循環2c-靜像-順.mp4", 3: f"{UP}/循環3-修背景-順.mp4"}.get(k, f"{UP}/循環{k}-順.mp4")
 
 
 def prep_loop(k):
@@ -158,7 +160,7 @@ def main():
         g.append(f"[{bi}]{cut},format=gbrp[b{j}];[{fi}]{cut},format=gbrp[f{j}];"
                  f"[b{j}][f{j}]blend=all_mode=screen,format=yuv420p[{tag}]")
         if j == 5:
-            # 畫面 5 繼續動：從 END_AT 起 DIM_S 秒淡到「同一段、預先調暗調淡」的版本，最後 FADE_OUT 秒淡出到黑。
+            # 畫面 5 繼續動：從 END_AT 起 DIM_S 秒淡到「同一段、預先調暗調淡」的版本，最後 FADE_OUT 秒再淡到 END_FLOOR（不到全黑）。
             # 用 xfade／fade（逐格），不用逐像素算式（太慢）；lutyuv 要保留 16 的黑位，不然會壓成全黑。
             a = END_AT - S[5] - d
             assert a > 0, "結尾變暗開始前要留在窗內"
@@ -171,8 +173,11 @@ def main():
             g.append(f"[l5a]split[l5p][l5q];[l5q]trim=start={a:.3f},setpts=PTS-STARTPTS,format=yuv420p,split[q1][q2];"
                      + dim(DIM_TO, "q1", "dbg") + ";" + dim(STATUE_DIM, "q2", "dst") + ";"
                      f"[{mi}]format=gbrp[dm];[dbg][dst][dm]maskedmerge,format=yuv420p,settb=1/{FPS},fps={FPS}[l5d];"
-                     f"[l5p][l5d]xfade=transition=fade:duration={DIM_S}:offset={a:.3f},"
-                     f"fade=out:st={L - FADE_OUT:.3f}:d={FADE_OUT}[l5]")
+                     f"[l5p][l5d]xfade=transition=fade:duration={DIM_S}:offset={a:.3f}"
+                     + ("[l5]" if END_FLOOR >= 1 else
+                        # 淡到 END_FLOOR，不到全黑：原畫面 × END_FLOOR ＋ 淡到黑的版本 × (1 − END_FLOOR)
+                        f",split[e1][e2];[e2]fade=out:st={L - FADE_OUT:.3f}:d={FADE_OUT}[e3];"
+                        f"[e3][e1]blend=all_mode=normal:all_opacity={1 - END_FLOOR:.3f}[l5]"))
     prev = f"l{J[0]}"
     for j in J[1:]:
         g.append(f"[{prev}][l{j}]xfade=transition=fade:duration={X[j]}:offset={S[j] - t0:.3f}[v{j}]")

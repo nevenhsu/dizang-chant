@@ -275,4 +275,4 @@ scripts/build_intro.sh
    - 驗證法的坑：自由偵測起音不可靠（頌缽拍頻、同一句裡其他字的起音都會被當成開頭），所以改在每個預定時間點量起音。
 3. **結尾的參數（FT-a）**：`render.py` 的 `END100_DB` 0（舊 −5）、`END_LINES`／`END_DB` 0 dB（舊 4 聲 −12 dB）、`END_AT` 0.02／`END_REL` 0.3（舊 0.6／0.9）、`TAIL_RT` 3.0／`TAIL_G` 0.5。下一聲的「地」在第 1,000 聲結束後 0.04 秒就開始，`END_AT` 要小於 0.04 才不會漏。
 4. **去雜點的參數（FR-c）**：`deblip.py IN OUT [T]`，T 預設 6。找 1.2～9 kHz 裡時間、頻率兩邊都比鄰居高 T dB 的孤立小峰，壓到鄰居的高度。量測和去除用的是同一種偵測，數字會偏好看，以創作者試聽為準。雜點主要來自女聲（每層 7～10 個／秒，男聲 1.5～2）。
-5. **YouTube 影片**：2026-12-13 已發布（https://youtu.be/-NcyLIXVIXI，公開），第一幀是封面，畫面 2 是重生成的 2c。流程與紀錄見 [VIDEO.md](VIDEO.md)。還沒做：置頂留言放章節時間（`work/youtube/置頂留言.txt`）；頻道外部連結驗證通過後，簡介的 GitHub 連結改回 `https://`；repo About 網站欄（要先問創作者）。
+5. **YouTube 影片**：2026-12-13 已發布（https://youtu.be/PWpErQEU0A4，公開），第一幀是封面，畫面 2 是重生成的 2c；5 個畫面都用 `video_dejudder.py` 去掉卡頓，結尾只淡到三成亮度。這是第 2 次上傳：第 1 次發布（-NcyLIXVIXI）後才發現卡頓，YouTube 不能換檔，重傳後舊的改私人。流程與紀錄見 [VIDEO.md](VIDEO.md)。還沒做：置頂留言放章節時間（`work/youtube/置頂留言.txt`）；頻道外部連結驗證通過後，簡介的 GitHub 連結改回 `https://`；repo About 網站欄（要先問創作者）。
