@@ -128,6 +128,7 @@ Rebuilding the voices (`scripts/clean_layers.sh`) needs Seed-VC, DeepFilterNet a
 - [docs/NEW_CHANT.md](docs/NEW_CHANT.md): making another chant with this project (for AI assistants)
 - [docs/CRAFT.md](docs/CRAFT.md): aesthetics, sound-optimization logic, and how to turn what is heard into numbers
 - [docs/WORKFLOW.md](docs/WORKFLOW.md): full pipeline, commands and parameters, to-dos
+- [docs/VIDEO.md](docs/VIDEO.md): the video (stills, cover, generating and fixing clips, compositing, YouTube description): pipeline, aesthetics and pitfalls
 - [docs/LESSONS.md](docs/LESSONS.md): pitfalls, and every decision of the creator with numbers
 
 ## Third-party tools

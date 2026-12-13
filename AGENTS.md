@@ -2,13 +2,14 @@
 
 > 所有 AI（Claude、Codex、Cursor、Gemini 等）都從這裡開始讀。`CLAUDE.md` 只引用本檔。
 
-這個專案用 AI 製作佛號共修音檔，目前以「地藏菩薩」1,000 聲示範，之後會做成 YouTube 影片。現況與重建方法見 [README.md](README.md)。要做其他佛號，照 [docs/NEW_CHANT.md](docs/NEW_CHANT.md)。
+這個專案用 AI 製作佛號共修音檔和 YouTube 影片，目前以「地藏菩薩」1,000 聲示範。現況與重建方法見 [README.md](README.md)。要做其他佛號，照 [docs/NEW_CHANT.md](docs/NEW_CHANT.md)。
 
 ## 動手前
 
 1. 讀 [docs/LESSONS.md](docs/LESSONS.md)：避免重踩已經證明不行的做法，也要照創作者已確認的偏好。
 2. 讀 [docs/CRAFT.md](docs/CRAFT.md)：這個專案的審美，以及聽到的問題怎麼翻成數字。
 3. 讀 [docs/WORKFLOW.md](docs/WORKFLOW.md)：流程、參數、待辦。從〈待辦〉接著做。
+4. 做影片、封面、YouTube 簡介：讀 [docs/VIDEO.md](docs/VIDEO.md)，影片的流程、審美、規範和坑都在那裡。
 
 ## 守則
 
@@ -22,5 +23,5 @@
   - 回報時附上修改前後的數字。
 - **形容詞不照字面理解**：拿不準時，做 2～3 個方向讓創作者比較。
 - **花點數前先報價**：Higgsfield 只用來生成素材，送出前先說會花多少點數。
-- **記錄**：創作者的新取捨寫進 `LESSONS.md`〈三〉，新的坑寫進〈一〉或〈二〉，流程或參數有改就更新 `WORKFLOW.md`。不要只記在某個 AI 自己的記憶裡。
+- **記錄**：創作者的新取捨寫進 `LESSONS.md`〈三〉，新的坑寫進〈一〉或〈二〉，流程或參數有改就更新 `WORKFLOW.md`。影片相關的取捨、坑和流程都寫進 `VIDEO.md`。不要只記在某個 AI 自己的記憶裡。
 - **公開 repo**：不放個人資料、帳號或金鑰。音檔放 `work/`，不進 git。

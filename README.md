@@ -47,7 +47,7 @@
 
 這些時間由 `scripts/timestamps.py` 從混音的時間軸算出，和 `verify.py` 檢查每聲開頭用的是同一組時間。
 
-## 現況（2026-12-11）
+## 現況（2026-12-13）
 
 | 部分 | 狀態 |
 |---|---|
@@ -58,6 +58,7 @@
 | 空間：同一個大殿，每人依遠近送迴響，補高頻不貼耳 | 已確認（GN-b、GO-a、GP-b、GF） |
 | 結構：慢唱起頭、三遍唱法輪流、漸深、頌缽漸疏、不淡出的結尾 | 已確認 |
 | 1,000 聲完整輸出（−16 LUFS）、程式驗證 | 第 2 版已輸出（2026-12-11），已上傳 Release |
+| YouTube 影片（5 個畫面、封面第一幀、計數器） | 完整影片已輸出（2026-12-13），待確認後上傳；做法見 [docs/VIDEO.md](docs/VIDEO.md) |
 | 影片計數器時間點 | 已完成（`docs/video/`） |
 | 影片畫面 | 未開始 |
 
@@ -132,6 +133,7 @@ scripts/build_full.sh                  # 全長成品＋驗證 → work/out/地�
 - [docs/NEW_CHANT.md](docs/NEW_CHANT.md)：用這個專案做其他佛號（給 AI 助手）
 - [docs/CRAFT.md](docs/CRAFT.md)：品味、審美和聲音優化的邏輯；聽到的問題怎麼翻成數字
 - [docs/WORKFLOW.md](docs/WORKFLOW.md)：完整流程、每步指令與參數、待辦
+- [docs/VIDEO.md](docs/VIDEO.md)：影片（靜止圖、封面、生成與修片段、合成、YouTube 簡介）的流程、審美與坑
 - [docs/LESSONS.md](docs/LESSONS.md)：踩過的坑、創作者每一次的取捨和數字
 
 ## 第三方工具

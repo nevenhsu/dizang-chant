@@ -128,6 +128,7 @@ scripts/build_full.sh                  # 全編 + 検証 → work/out/
 - [docs/NEW_CHANT.md](docs/NEW_CHANT.md)：このプロジェクトでほかの称名を作る（AI アシスタント向け）
 - [docs/CRAFT.md](docs/CRAFT.md)：美意識、音の調整の考え方、聴こえた問題を数字にする方法
 - [docs/WORKFLOW.md](docs/WORKFLOW.md)：全工程、コマンドとパラメーター、ToDo
+- [docs/VIDEO.md](docs/VIDEO.md)：動画（静止画、サムネイル、クリップの生成と修正、合成、YouTube 概要欄）の工程・美意識・つまずいた点
 - [docs/LESSONS.md](docs/LESSONS.md)：つまずいた点と、制作者の選択すべて（数字付き）
 
 ## サードパーティーのツール
