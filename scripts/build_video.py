@@ -27,7 +27,7 @@ END_AT = 1216.8         # 第 1,000 聲結束、最後頌缽：從這裡開始�
 DIM_S = 18.0            # 變暗的秒數（平滑曲線），畫面 5 繼續循環，不停格
 DIM_TO = 0.35           # 變暗後的亮度與飽和度比例
 FADE_OUT = 10.0         # 最後淡出的秒數
-END_FLOOR = 0.3         # 最後一格剩原本亮度的比例（0＝全黑；1＝不再淡出，停在變暗後的畫面）
+END_FLOOR = 0.78        # 最後一格剩原本亮度的比例（0＝全黑；1＝不再淡出）。0.78＝最暗只到 20:40 的亮度（創作者：0.3 太暗）
 STATUE_DIM = 0.8        # 結尾變暗時佛像（柔和橢圓範圍）只暗到這個比例，比周圍亮一些
 STATUE_C, STATUE_R = (1228, 520), (150, 210)   # 畫面 5 佛像的中心與範圍（px，高斯橢圓的 sigma）
 RAMP_SAT0 = 0.35        # up/開頭.mp4 裡最暗時的飽和度（video_ramp.py 做的，已燒進去）
@@ -47,7 +47,10 @@ def dur(f):
 
 def loop_src(k):
     # 「-順」＝video_dejudder.py 去掉 Seedance 每 4 格停 1 格的卡頓
-    return {2: f"{UP}/循環2c-靜像-順.mp4", 3: f"{UP}/循環3-修背景-順.mp4"}.get(k, f"{UP}/循環{k}-順.mp4")
+    # 畫面 2 的 循環2c-靜像.mp4 已用修過卡頓的新片段和舊光圈重做（video_scene2b.py），不再整張修一次
+    # 畫面 4 的 -修頭臉：video_patch.py 補掉菩薩頭頂的一條短直線；左臉頰用 Nano Banana 重畫的一塊貼回每一格（fix4/）
+    return {2: f"{UP}/循環2c-靜像.mp4", 3: f"{UP}/循環3-修背景-順.mp4",
+            4: f"{UP}/循環4-順-修頭臉.mp4"}.get(k, f"{UP}/循環{k}-順.mp4")
 
 
 def prep_loop(k):
@@ -85,7 +88,7 @@ def prep_opening():
     # 飽和度：video_ramp 的飽和度是 RAMP_SAT0 → 1（smoothstep），改成 OPEN_SAT0 → 1，色度乘兩者的比值
     sm = f"(min(t/{RAMP_T},1)*min(t/{RAMP_T},1)*(3-2*min(t/{RAMP_T},1)))"
     sat = f"({OPEN_SAT0}+{1 - OPEN_SAT0}*{sm})/({RAMP_SAT0}+{1 - RAMP_SAT0}*{sm})"
-    run(["ffmpeg", "-v", "error", "-y", "-i", f"{UP}/開頭.mp4", *AIR.air_inputs(1), "-filter_complex",
+    run(["ffmpeg", "-v", "error", "-y", "-i", f"{UP}/開頭-順.mp4", *AIR.air_inputs(1), "-filter_complex",
          f"{AIR.SWS};[0]hue=s='{sat}'[s0];" + AIR.air_chain(1, "s0", 1, 2, "v"), "-map", "[v]", "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", a])
     run([PY, os.path.join(ROOT, "scripts/video_flow.py"), a, dst, "both", f"{AIR.DEP}/mask_haze_1.png"])
     return dst

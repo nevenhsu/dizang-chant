@@ -39,8 +39,9 @@ def gray(path):
 
 def main():
     pv = len(sys.argv) > 1 and sys.argv[1] == "preview"
-    new = f"{V}/clips/{CLIP}.mp4" if pv else f"{V}/up/{CLIP}.mp4"
-    old = f"{V}/clips/循環2.mp4"        # 光圈來源一律用 720p 舊版（361 格；up/循環2.mp4 只有 313 格會少 2 秒光圈；光圈是柔光，放大品質無差）
+    # 「-順」＝video_dejudder.py 修過卡頓：新片段「動 2 停 2」、舊光圈「4 格動 1 格」，節奏不同，要各自修好再合成
+    new = f"{V}/clips/{CLIP}.mp4" if pv else f"{V}/up/{CLIP}-順.mp4"
+    old = f"{V}/clips/循環2-順.mp4"     # 光圈來源一律用 720p 舊版（up/循環2.mp4 只有 313 格會少 2 秒光圈；光圈是柔光，放大品質無差）；只按光圈範圍修卡頓
     dst = f"{V}/up/{CLIP}-靜像{'-預覽' if pv else ''}.mp4"
     statue = gray(f"{V}/depth/mask_still_2.png")[..., None]
     yy, xx = np.mgrid[0:H, 0:W]
