@@ -50,7 +50,7 @@ def loop_src(k):
     # 畫面 2 的 循環2c-靜像.mp4 已用修過卡頓的新片段和舊光圈重做（video_scene2b.py），不再整張修一次
     # 畫面 4 的 -修頭臉：video_patch.py 補掉菩薩頭頂的一條短直線；左臉頰用 Nano Banana 重畫的一塊貼回每一格（fix4/）
     return {2: f"{UP}/循環2c-靜像.mp4", 3: f"{UP}/循環3-修背景-順.mp4",
-            4: f"{UP}/循環4-順-修頭臉.mp4"}.get(k, f"{UP}/循環{k}-順.mp4")
+            4: f"{UP}/循環4-順-修頭臉-修兩次.mp4"}.get(k, f"{UP}/循環{k}-順.mp4")
 
 
 def prep_loop(k):
