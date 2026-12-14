@@ -10,7 +10,7 @@
 
 ## 試聽
 
-- **YouTube 影片**：[地藏菩薩聖號 1000 聲｜千聲千日 共修念誦](https://youtu.be/fv1zH3RHNPQ)（20 分 47 秒，左下角有計數）
+- **YouTube 影片**：[地藏菩薩聖號 1000 聲｜千聲千日 共修念誦](https://youtu.be/bURSrEwf25M)（20 分 47 秒，左下角有計數）
 - **完成的音檔（第 2 版）**：[地藏菩薩聖號 1000 聲（MP3，20 分 47 秒，約 50 MB）](https://github.com/nevenhsu/dizang-chant/releases/download/v2/dizang-chant-1000-v2.mp3)
 - **優化前後對照**（同一段落）：
 
@@ -59,7 +59,7 @@
 | 空間：同一個大殿，每人依遠近送迴響，補高頻不貼耳 | 已確認（GN-b、GO-a、GP-b、GF） |
 | 結構：慢唱起頭、三遍唱法輪流、漸深、頌缽漸疏、不淡出的結尾 | 已確認 |
 | 1,000 聲完整輸出（−16 LUFS）、程式驗證 | 第 2 版已輸出（2026-12-11），已上傳 Release |
-| YouTube 影片（5 個畫面、封面第一幀、計數器） | 已發布（2026-12-14，[YouTube](https://youtu.be/fv1zH3RHNPQ)）；做法見 [docs/VIDEO.md](docs/VIDEO.md) |
+| YouTube 影片（5 個畫面、封面第一幀、計數器） | 已發布（2026-12-14，[YouTube](https://youtu.be/bURSrEwf25M)）；做法見 [docs/VIDEO.md](docs/VIDEO.md) |
 | 影片計數器時間點 | 已完成（`docs/video/`） |
 
 下一步見 [docs/WORKFLOW.md 的〈待辦〉](docs/WORKFLOW.md#待辦)。
